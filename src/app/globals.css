@@ -1,26 +1,306 @@
 @import "tailwindcss";
 
+/* ──────────────────────────────────────────────────────────────────────────
+   JobPilot design tokens
+   Pine ink on lichen paper, one trail-blaze orange for "this matters".
+   ────────────────────────────────────────────────────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --paper: #e8ece3;
+  --paper-raised: #f4f6f0;
+  --paper-sunk: #dde3d7;
+  --ink: #0f2a24;
+  --ink-soft: #46605a;
+  --ink-faint: #7d918a;
+  --line: #c3cdbf;
+  --contour: #b4c1b0;
+  --blaze: #ff5a1f;
+  --blaze-ink: #b23a0c; /* AA on paper, for text */
+  --on-blaze: #1a0d06;
+  --moss: #4f7458;
+  --signal: #e9b824;
+  --danger: #a3311f;
+  color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  :root:not([data-theme="light"]) {
+    --paper: #0d1d19;
+    --paper-raised: #132823;
+    --paper-sunk: #0a1714;
+    --ink: #e2eadf;
+    --ink-soft: #a3b6ab;
+    --ink-faint: #6f857c;
+    --line: #26403a;
+    --contour: #22403a;
+    --blaze: #ff6a33;
+    --blaze-ink: #ff8f61;
+    --on-blaze: #1a0d06;
+    --moss: #8db596;
+    --signal: #f0c64a;
+    --danger: #ff8a73;
+    color-scheme: dark;
   }
 }
 
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-raised: var(--paper-raised);
+  --color-paper-sunk: var(--paper-sunk);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-faint: var(--ink-faint);
+  --color-line: var(--line);
+  --color-blaze: var(--blaze);
+  --color-blaze-ink: var(--blaze-ink);
+  --color-on-blaze: var(--on-blaze);
+  --color-moss: var(--moss);
+  --color-signal: var(--signal);
+  --color-danger: var(--danger);
+  --font-display: var(--font-bricolage);
+  --font-sans: var(--font-hanken);
+}
+
+html {
+  background: var(--paper);
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-hanken), system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--blaze);
+  color: var(--on-blaze);
+}
+
+:focus-visible {
+  outline: 2px solid var(--blaze);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Display type: Bricolage at a narrow width carries the personality. */
+.display {
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+  font-variation-settings: "wdth" 80, "opsz" 96;
+  letter-spacing: -0.025em;
+  line-height: 0.98;
+}
+
+/* ── Buttons ─────────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  padding: 0 1.1rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  border: 1.5px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 120ms, color 120ms, transform 120ms;
+}
+.btn:hover:not(:disabled) {
+  background: var(--ink);
+  color: var(--paper);
+}
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.btn:disabled {
+  opacity: 0.55;
+  cursor: progress;
+}
+.btn-blaze {
+  background: var(--blaze);
+  border-color: var(--blaze);
+  color: var(--on-blaze);
+}
+.btn-blaze:hover:not(:disabled) {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+.btn-quiet {
+  border-color: transparent;
+  padding: 0 0.6rem;
+  color: var(--ink-soft);
+}
+.btn-quiet:hover:not(:disabled) {
+  background: var(--paper-sunk);
+  color: var(--ink);
+}
+
+/* ── Form fields ─────────────────────────────────────────────────────── */
+.field {
+  width: 100%;
+  min-height: 2.5rem;
+  padding: 0.5rem 0.85rem;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: var(--paper-raised);
+  color: var(--ink);
+  font: inherit;
+}
+.field::placeholder {
+  color: var(--ink-faint);
+}
+.field:focus {
+  outline: none;
+  border-color: var(--ink);
+}
+select.field {
+  appearance: none;
+  padding-right: 2rem;
+  background-image: linear-gradient(45deg, transparent 50%, var(--ink-soft) 50%),
+    linear-gradient(135deg, var(--ink-soft) 50%, transparent 50%);
+  background-position: calc(100% - 16px) 55%, calc(100% - 11px) 55%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
+
+/* ── Tags ────────────────────────────────────────────────────────────── */
+.tag {
+  display: inline-block;
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+}
+
+/* ── Entrances ───────────────────────────────────────────────────────── */
+/* First-paint stagger for server-rendered lists. Motion and AutoAnimate own everything after. */
+@media (prefers-reduced-motion: no-preference) {
+  .stagger-in > * {
+    animation: rise-in 560ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards; /* not "both": a held transform would trap dragged cards in a stacking context */
+  }
+  .stagger-in > :nth-child(1) { animation-delay: 40ms; }
+  .stagger-in > :nth-child(2) { animation-delay: 80ms; }
+  .stagger-in > :nth-child(3) { animation-delay: 120ms; }
+  .stagger-in > :nth-child(4) { animation-delay: 160ms; }
+  .stagger-in > :nth-child(5) { animation-delay: 200ms; }
+  .stagger-in > :nth-child(6) { animation-delay: 240ms; }
+  .stagger-in > :nth-child(7) { animation-delay: 280ms; }
+  .stagger-in > :nth-child(n + 8) { animation-delay: 320ms; }
+}
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+/* Score blaze: the paint fills upward the first time the gauge is seen. */
+@media (prefers-reduced-motion: no-preference) {
+  .blaze-fill {
+    transform: scaleY(0);
+    transform-box: fill-box;
+    transform-origin: bottom;
+    transition: transform 600ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .blaze-fill[data-shown] {
+    transform: none;
+  }
+}
+
+/* Feed rows: a blaze-coloured rule draws in under the hovered row. */
+.job-row::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -1px;
+  height: 2px;
+  width: 100%;
+  background: var(--blaze);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 380ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.job-row:hover::before,
+.job-row:focus-within::before {
+  transform: scaleX(1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .job-row::before {
+    transition: none;
+  }
+}
+
+/* ── Generated documents (screen + print) ────────────────────────────── */
+.doc {
+  font-size: 0.975rem;
+  line-height: 1.6;
+}
+.doc h1 {
+  font-family: var(--font-bricolage), sans-serif;
+  font-variation-settings: "wdth" 85;
+  font-size: 2rem;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+.doc h2 {
+  margin-top: 1.4em;
+  padding-bottom: 0.25em;
+  border-bottom: 1.5px solid var(--ink);
+  font-family: var(--font-bricolage), sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.doc h3 {
+  margin-top: 0.9em;
+  font-weight: 700;
+}
+.doc p {
+  margin-top: 0.6em;
+}
+.doc ul {
+  margin-top: 0.4em;
+  padding-left: 1.1rem;
+  list-style: disc;
+}
+.doc li {
+  margin-top: 0.2em;
+}
+.doc a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 16mm 16mm;
+  }
+  :root {
+    --paper: #fff;
+    --ink: #111;
+  }
+  body {
+    background: #fff;
+    color: #111;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .doc {
+    font-size: 10.5pt;
+  }
+  .doc h2,
+  .doc h3 {
+    break-after: avoid;
+  }
+  .doc li {
+    break-inside: avoid;
+  }
 }
